@@ -1,0 +1,109 @@
+.order {
+  width: min(100% - 32px, 820px);
+  margin: 0 auto 40px;
+}
+
+.order h2 {
+  text-align: center;
+  margin: 0 0 24px;
+}
+
+.order-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 72px;
+}
+
+.order-column, .order-delivery {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.order-column > legend {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.order-field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.order-field input, .order-field select, .order-field textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 7px 10px;
+  border: 1px solid #555;
+  border-radius: 3px;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+
+.order-field textarea {
+  resize: vertical;
+}
+
+.order-field small {
+  font-size: 14px;
+}
+
+.order-choice {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.order-column > .order-choice {
+  margin-top: -6px;
+  margin-bottom: 16px;
+}
+
+.order-delivery {
+  margin-bottom: 8px;
+}
+
+.order-delivery legend {
+  margin-bottom: 8px;
+}
+
+.order-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.order-actions button {
+  padding: 8px;
+  border: 1px solid #222;
+  border-radius: 3px;
+  background: white;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.order-actions button:hover {
+  background: #222;
+  color: white;
+}
+
+@media (max-width: 800px) {
+  .order-form {
+    gap: 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .order-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
