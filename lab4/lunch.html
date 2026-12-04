@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Собрать ланч — Food Construct</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&amp;family=Nunito&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lunch.css">
+  <link rel="stylesheet" href="order.css">
+  <script defer src="dishes.js"></script>
+  <script defer src="menu.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Food Construct</h1>
+    <nav>
+      <a href="index.html">О нас</a>
+      <a href="lunch.html" id="active" aria-current="page">Собрать ланч</a>
+      <a href="index.html#dishes">Популярные блюда</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </header>
+  <main>
+    <section class="menu-section">
+      <h2>Выберите суп</h2>
+      <div class="dish-grid" data-category="soup"></div>
+    </section>
+    <section class="menu-section">
+      <h2>Выберите главное блюдо</h2>
+      <div class="dish-grid" data-category="main_course"></div>
+    </section>
+    <section class="menu-section">
+      <h2>Выберите напиток</h2>
+      <div class="dish-grid" data-category="drink"></div>
+    </section>
+  </main>
+  <section class="order" id="order" aria-labelledby="order-title">
+    <h2 id="order-title">Сделать заказ</h2>
+    <form class="order-form" action="https://httpbin.org/post" method="post">
+      <fieldset class="order-column">
+        <legend>Ваш заказ</legend>
+        <div aria-live="polite">
+          <p id="empty-order">Ничего не выбрано</p>
+          <div id="order-details" hidden>
+            <p><strong>Суп</strong><br><span id="order-soup"></span></p>
+            <p><strong>Главное блюдо</strong><br><span id="order-main_course"></span></p>
+            <p><strong>Напиток</strong><br><span id="order-drink"></span></p>
+            <p><strong>Стоимость заказа</strong><br><span id="order-total"></span></p>
+          </div>
+        </div>
+        <div class="order-field">
+          <label for="comment">Комментарий к заказу</label>
+          <textarea id="comment" name="comment" rows="5"></textarea>
+        </div>
+      </fieldset>
+      <fieldset class="order-column">
+        <legend>Ваши данные</legend>
+        <div class="order-field">
+          <label for="name">Имя</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="order-field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <label class="order-choice" for="subscribe">
+          <input id="subscribe" name="subscribe" type="checkbox" value="yes" checked>
+          Получать информацию о скидках и акциях
+        </label>
+        <div class="order-field">
+          <label for="phone">Номер телефона</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+        </div>
+        <div class="order-field">
+          <label for="address">Адрес доставки</label>
+          <input id="address" name="address" type="text" autocomplete="street-address" required>
+          <small>Доставка осуществляется только по Москве</small>
+        </div>
+        <fieldset class="order-delivery">
+          <legend>Время доставки</legend>
+          <label class="order-choice" for="asap">
+            <input id="asap" name="delivery_type" type="radio" value="asap" required>
+            Как можно скорее
+          </label>
+          <label class="order-choice" for="scheduled">
+            <input id="scheduled" name="delivery_type" type="radio" value="scheduled" required>
+            К указанному времени
+          </label>
+        </fieldset>
+        <div class="order-field">
+          <label for="delivery-time">Укажите время доставки</label>
+          <input id="delivery-time" name="delivery_time" type="time" min="07:00" max="23:00" step="300" aria-describedby="time-hint">
+          <small id="time-hint">Доставка доступна с 07:00 до 23:00</small>
+        </div>
+        <div class="order-actions">
+          <button type="reset">Сбросить</button>
+          <button type="submit">Отправить</button>
+        </div>
+      </fieldset>
+    </form>
+  </section>
+  <footer id="contacts">
+    <p>Позвонить нам <a href="tel:+70000000000">+7-000-000-00-00</a></p>
+  </footer>
+</body>
+</html>
+
+
