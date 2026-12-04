@@ -1,0 +1,82 @@
+.combo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.combo {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 18px 8px;
+  border-radius: 20px;
+  background: #f1eee9;
+}
+
+.combo-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  text-align: center;
+}
+
+.combo-item img {
+  width: 56px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  transition: transform 180ms ease;
+}
+
+.combo-item img:hover {
+  transform: translateY(-6px) scale(1.15);
+}
+
+.combo-item small {
+  font-size: calc(1em - 2pt);
+}
+
+.order-notice {
+  position: fixed;
+  max-width: min(420px, calc(100% - 32px));
+  padding: 24px;
+  border: 0;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.order-notice::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+.order-notice button {
+  padding: 8px 24px;
+  border: 1px solid #222;
+  border-radius: 10px;
+  background: white;
+  color: #222;
+  font: inherit;
+  cursor: pointer;
+}
+
+.order-notice button:hover,
+.order-notice button:focus-visible {
+  background: #222;
+  color: white;
+}
+
+@media (max-width: 900px) {
+  .combo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .combo-grid {
+    grid-template-columns: 1fr;
+  }
+}
