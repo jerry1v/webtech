@@ -103,11 +103,3 @@
   background: #fff0eb;
 }
 
-.dish-illustration {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  border-radius: 35px;
-  background: #f1eee9;
-  font-size: 4rem;
-}

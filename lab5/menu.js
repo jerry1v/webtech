@@ -31,18 +31,10 @@ function createCard(dish) {
   card.className = "dish-card";
   card.dataset.dish = dish.keyword;
   card.dataset.kind = dish.kind;
-  if (dish.image) {
-    const image = document.createElement("img");
-    image.src = dish.image;
-    image.alt = dish.name;
-    card.append(image);
-  } else {
-    const icon = document.createElement("div");
-    icon.className = "dish-illustration";
-    icon.setAttribute("aria-hidden", "true");
-    icon.textContent = dish.icon;
-    card.append(icon);
-  }
+  const image = document.createElement("img");
+  image.src = dish.image;
+  image.alt = dish.name;
+  card.append(image);
 
   for (const [className, value] of [
     ["dish-price", dish.price + " ₽"],

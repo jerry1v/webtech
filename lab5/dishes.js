@@ -81,94 +81,85 @@ const dishes = [
     "kind": "cold"
   },
   {
-    "keyword": "ukha",
-    "name": "Уха",
+    "keyword": "tomyum",
+    "name": "Том ям",
     "price": 240,
     "category": "soup",
     "count": "350 г",
-    "image": null,
-    "kind": "fish",
-    "icon": "🍲"
+    "image": "menu/soups/tomyum.jpg",
+    "kind": "fish"
   },
   {
-    "keyword": "borscht",
-    "name": "Борщ с говядиной",
+    "keyword": "ramen",
+    "name": "Рамен с мясом",
     "price": 230,
     "category": "soup",
     "count": "350 г",
-    "image": null,
-    "kind": "meat",
-    "icon": "🥣"
+    "image": "menu/soups/ramen.jpg",
+    "kind": "meat"
   },
   {
-    "keyword": "chicken_soup",
-    "name": "Куриный суп с лапшой",
+    "keyword": "chicken",
+    "name": "Куриный суп",
     "price": 210,
     "category": "soup",
     "count": "330 г",
-    "image": null,
-    "kind": "meat",
-    "icon": "🍜"
+    "image": "menu/soups/chicken.jpg",
+    "kind": "meat"
   },
   {
-    "keyword": "salmon",
-    "name": "Лосось на гриле",
+    "keyword": "fishrice",
+    "name": "Рыба с рисом",
     "price": 430,
     "category": "main_course",
     "count": "270 г",
-    "image": null,
-    "kind": "fish",
-    "icon": "🐟"
+    "image": "menu/main_course/fishrice.jpg",
+    "kind": "fish"
   },
   {
-    "keyword": "cod",
-    "name": "Треска с овощами",
+    "keyword": "shrimppasta",
+    "name": "Паста с креветками",
     "price": 350,
     "category": "main_course",
     "count": "290 г",
-    "image": null,
-    "kind": "fish",
-    "icon": "🐟"
+    "image": "menu/main_course/shrimppasta.jpg",
+    "kind": "fish"
   },
   {
-    "keyword": "vegetable_risotto",
-    "name": "Ризотто с овощами",
+    "keyword": "pizza",
+    "name": "Овощная пицца",
     "price": 260,
     "category": "main_course",
     "count": "290 г",
-    "image": null,
-    "kind": "veg",
-    "icon": "🍚"
+    "image": "menu/main_course/pizza.jpg",
+    "kind": "veg"
   },
   {
-    "keyword": "tuna_salad",
+    "keyword": "tunasalad",
     "name": "Салат с тунцом",
     "price": 280,
     "category": "salad",
     "count": "220 г",
-    "image": null,
-    "kind": "fish",
-    "icon": "🥗"
+    "image": "menu/salads_starters/tunasalad.jpg",
+    "kind": "fish"
   },
   {
-    "keyword": "chicken_caesar",
+    "keyword": "caesar",
     "name": "Цезарь с курицей",
     "price": 260,
     "category": "salad",
     "count": "230 г",
-    "image": null,
-    "kind": "meat",
-    "icon": "🥗"
+    "image": "menu/salads_starters/caesar.jpg",
+    "kind": "meat"
   },
   {
-    "keyword": "greek_salad",
-    "name": "Греческий салат",
+    "keyword": "saladwithegg",
+    "name": "Салат с яйцом",
     "price": 230,
     "category": "salad",
     "count": "220 г",
-    "image": null,
-    "kind": "veg",
-    "icon": "🥗"
+    "image": "menu/salads_starters/saladwithegg.jpg",
+    "kind": "veg"
   },
   {
     "keyword": "caprese",
@@ -176,39 +167,35 @@ const dishes = [
     "price": 240,
     "category": "salad",
     "count": "190 г",
-    "image": null,
-    "kind": "veg",
-    "icon": "🍅"
+    "image": "menu/salads_starters/caprese.jpg",
+    "kind": "veg"
   },
   {
-    "keyword": "hummus",
-    "name": "Хумус с питой",
+    "keyword": "frenchfries1",
+    "name": "Картофель фри",
     "price": 190,
     "category": "salad",
     "count": "180 г",
-    "image": null,
-    "kind": "veg",
-    "icon": "🫓"
+    "image": "menu/salads_starters/frenchfries1.jpg",
+    "kind": "veg"
   },
   {
-    "keyword": "vinaigrette",
-    "name": "Винегрет",
+    "keyword": "frenchfries2",
+    "name": "Картофель фри, большая порция",
     "price": 160,
     "category": "salad",
     "count": "200 г",
-    "image": null,
-    "kind": "veg",
-    "icon": "🥗"
+    "image": "menu/salads_starters/frenchfries2.jpg",
+    "kind": "veg"
   },
   {
-    "keyword": "black_tea",
+    "keyword": "tea",
     "name": "Чёрный чай",
     "price": 85,
     "category": "drink",
     "count": "250 мл",
-    "image": null,
-    "kind": "hot",
-    "icon": "🍵"
+    "image": "menu/beverages/tea.jpg",
+    "kind": "hot"
   },
   {
     "keyword": "cappuccino",
@@ -216,78 +203,70 @@ const dishes = [
     "price": 155,
     "category": "drink",
     "count": "250 мл",
-    "image": null,
-    "kind": "hot",
-    "icon": "☕"
+    "image": "menu/beverages/cappuccino.jpg",
+    "kind": "hot"
   },
   {
-    "keyword": "cocoa",
-    "name": "Какао",
+    "keyword": "greentea",
+    "name": "Зелёный чай",
     "price": 140,
     "category": "drink",
     "count": "250 мл",
-    "image": null,
-    "kind": "hot",
-    "icon": "☕"
+    "image": "menu/beverages/greentea.jpg",
+    "kind": "hot"
   },
   {
-    "keyword": "macaron",
-    "name": "Макарон",
+    "keyword": "donuts",
+    "name": "Пончик",
     "price": 95,
     "category": "dessert",
     "count": "30 г",
-    "image": null,
-    "kind": "small",
-    "icon": "🍪"
+    "image": "menu/desserts/donuts.jpg",
+    "kind": "small"
   },
   {
-    "keyword": "cookie",
-    "name": "Шоколадное печенье",
+    "keyword": "baklava",
+    "name": "Пахлава",
     "price": 85,
     "category": "dessert",
     "count": "45 г",
-    "image": null,
-    "kind": "small",
-    "icon": "🍪"
+    "image": "menu/desserts/baklava.jpg",
+    "kind": "small"
   },
   {
-    "keyword": "truffle",
-    "name": "Шоколадный трюфель",
+    "keyword": "donuts2",
+    "name": "Пончик с глазурью",
     "price": 75,
     "category": "dessert",
     "count": "25 г",
-    "image": null,
-    "kind": "small",
-    "icon": "🍫"
+    "image": "menu/desserts/donuts2.jpg",
+    "kind": "small"
   },
   {
-    "keyword": "cheesecake",
+    "keyword": "checheesecake",
     "name": "Чизкейк",
     "price": 220,
     "category": "dessert",
     "count": "130 г",
-    "image": null,
-    "kind": "medium",
-    "icon": "🍰"
+    "image": "menu/desserts/checheesecake.jpg",
+    "kind": "medium"
   },
   {
-    "keyword": "tiramisu",
-    "name": "Тирамису",
+    "keyword": "chocolatecheesecake",
+    "name": "Шоколадный чизкейк",
     "price": 240,
     "category": "dessert",
     "count": "150 г",
-    "image": null,
-    "kind": "medium",
-    "icon": "🍰"
+    "image": "menu/desserts/chocolatecheesecake.jpg",
+    "kind": "medium"
   },
   {
-    "keyword": "pancakes",
-    "name": "Блинчики с ягодами",
+    "keyword": "chocolatecake",
+    "name": "Шоколадный торт",
     "price": 290,
     "category": "dessert",
     "count": "250 г",
-    "image": null,
-    "kind": "large",
-    "icon": "🥞"
+    "image": "menu/desserts/chocolatecake.jpg",
+    "kind": "large"
   }
 ];
