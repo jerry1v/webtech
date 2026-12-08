@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Математическая игра</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 20px; font: 1rem/1.5 system-ui, sans-serif; color: #17241d; background: #e8f0ea; }
+    main { width: min(100%, 34rem); padding: clamp(20px, 5vw, 36px); border-radius: 20px;
+      background: white; box-shadow: 0 12px 40px #17241d20; }
+    h1 { margin-top: 0; line-height: 1.1; }
+    #expression { font: bold clamp(1.3rem, 5vw, 2rem) monospace; overflow-wrap: anywhere; }
+    input, button { font: inherit; border-radius: 8px; padding: 9px 12px; }
+    input { width: 100%; margin: 4px 0 10px; border: 1px solid #637366; }
+    button { border: 1px solid #23513a; cursor: pointer; background: white; color: #23513a; }
+    button[type="submit"], #start, #next { background: #23513a; color: white; }
+    #feedback { min-height: 3em; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Математическая игра</h1>
+    <p id="level"></p>
+    <p id="score">Правильно: 0 · Неправильно: 0</p>
+    <p id="clock" hidden></p>
+    <form id="answer-form" hidden>
+      <p id="expression"></p>
+      <label id="answer-label" for="answer">Ответ</label>
+      <input id="answer" required autocomplete="off">
+      <button type="submit">Проверить</button>
+    </form>
+    <p id="feedback" role="status">10 вопросов на уровень. Для перехода нужно минимум 8 правильных ответов.</p>
+    <button id="start" type="button">Начать</button>
+    <button id="next" type="button" hidden>Следующий уровень</button>
+    <button id="exit" type="button" hidden>Выйти</button>
+  </main>
+  <script>
+    const levels = ["Начальный", "Средний", "Продвинутый"];
+    const get = id => document.getElementById(id);
+    const form = get("answer-form");
+    const input = get("answer");
+    const seen = new Set();
+    let level = 0;
+    let correct = 0;
+    let incorrect = 0;
+    let expected;
+    let timer;
+
+    function updateScore() {
+      get("score").textContent = "Правильно: " + correct + " · Неправильно: " + incorrect;
+    }
+
+    function makeQuestion(index) {
+      const a = 1 + Math.floor(Math.random() * 20);
+      const b = 1 + Math.floor(Math.random() * 20);
+      if (level === 2 && index % 2 === 0) {
+        const operator = index % 4 === 0 ? "&&" : "||";
+        const left = a % 2 === 0;
+        const right = b % 2 === 0;
+        return [
+          "(" + a + " % 2 === 0) " + operator + " (" + b + " % 2 === 0)",
+          operator === "&&" ? left && right : left || right
+        ];
+      }
+      if (level >= 1 && index % 2 === 1) return [a + " > " + b, a > b];
+      switch (index % 4) {
+        case 0: return [a + " + " + b, a + b];
+        case 1: return [a + " − " + b, a - b];
+        case 2: return [a + " × " + b, a * b];
+        default: return [a * b + " ÷ " + b, a];
+      }
+    }
+
+    function nextQuestion() {
+      const answered = correct + incorrect;
+      let question;
+      do {
+        question = makeQuestion(answered);
+      } while (seen.has(question[0]));
+      seen.add(question[0]);
+      expected = question[1];
+      get("level").textContent = levels[level] + " · Вопрос " + (answered + 1) + " из 10";
+      get("expression").textContent = question[0];
+      get("answer-label").textContent = typeof expected === "boolean" ? "Ответ (да или нет)" : "Числовой ответ";
+      input.value = "";
+      input.focus();
+    }
+
+    function stopLevel() {
+      clearInterval(timer);
+      form.hidden = true;
+      get("clock").hidden = true;
+      get("start").hidden = false;
+      get("start").textContent = "Начать заново";
+    }
+
+    function beginLevel() {
+      correct = 0;
+      incorrect = 0;
+      updateScore();
+      get("start").hidden = true;
+      get("next").hidden = true;
+      get("exit").hidden = false;
+      get("clock").hidden = false;
+      get("feedback").textContent = "";
+      form.hidden = false;
+      const deadline = Date.now() + 300000;
+
+      function updateClock() {
+        const seconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+        get("clock").textContent = "Осталось " + Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+        if (seconds === 0) {
+          stopLevel();
+          get("feedback").textContent = "Время вышло. Можно начать заново или выйти.";
+          return false;
+        }
+        return true;
+      }
+
+      updateClock();
+      timer = setInterval(updateClock, 250);
+      nextQuestion();
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const answer = input.value.trim().toLowerCase();
+      if (!answer || (typeof expected === "boolean" ? !["да", "нет"].includes(answer) : !/^[+-]?\d+$/.test(answer))) {
+        get("feedback").textContent = "Введите ответ в указанном формате.";
+        return;
+      }
+      const actual = typeof expected === "boolean" ? answer === "да" : Number(answer);
+      const passed = actual === expected;
+      if (passed) correct++;
+      else incorrect++;
+      updateScore();
+      get("feedback").textContent = passed ? "Верно!" : "Неверно. Ответ: " +
+        (typeof expected === "boolean" ? (expected ? "да" : "нет") : expected);
+
+      if (correct + incorrect < 10) {
+        nextQuestion();
+        return;
+      }
+      stopLevel();
+      if (correct < 8) get("feedback").textContent += " Для перехода нужно 8 правильных ответов из 10.";
+      else if (level === levels.length - 1) get("feedback").textContent += " Поздравляем, пройдены все три уровня!";
+      else {
+        get("feedback").textContent += " Уровень пройден.";
+        get("next").hidden = false;
+      }
+    });
+
+    get("start").addEventListener("click", () => {
+      level = 0;
+      seen.clear();
+      beginLevel();
+    });
+    get("next").addEventListener("click", () => {
+      level++;
+      beginLevel();
+    });
+    get("exit").addEventListener("click", () => {
+      stopLevel();
+      get("next").hidden = true;
+      get("exit").hidden = true;
+      get("level").textContent = "";
+      get("feedback").textContent = "Игра завершена.";
+      get("start").textContent = "Начать";
+    });
+  </script>
+</body>
+</html>
