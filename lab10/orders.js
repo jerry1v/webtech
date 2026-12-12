@@ -1,4 +1,4 @@
-const origin = "https://web-basics-api-gagashaggy.msk1.amvera.tech";
+const apiBase = "https://web-basics-api-gagashaggy.msk1.amvera.tech/labs/api/";
 const keyName = "food-construct-api-key";
 const access = document.querySelector("#orders-access");
 const status = document.querySelector("#orders-status");
@@ -15,7 +15,7 @@ let orders = [];
 let dishes = new Map();
 
 async function request(path, method = "GET", data) {
-  const url = new URL("/labs/api/" + path, origin);
+  const url = new URL(path, apiBase);
   url.searchParams.set("api_key", key);
   const options = { method };
   if (data) {
@@ -23,7 +23,8 @@ async function request(path, method = "GET", data) {
     options.body = JSON.stringify(data);
   }
   const response = await fetch(url, options);
-  const result = await response.json();
+  const body = await response.text();
+  const result = body.trim() ? JSON.parse(body) : null;
   if (!response.ok || result?.error) throw new Error(result?.error || "Ошибка сервера " + response.status);
   return result;
 }
@@ -170,7 +171,8 @@ async function loadOrders() {
   submit.disabled = true;
   try {
     const [history, menu] = await Promise.all([request("orders"), request("dishes/default")]);
-    orders = history;
+    orders = history ?? [];
+    if (!Array.isArray(orders)) throw new Error("Некорректный формат истории заказов.");
     dishes = new Map(menu.map(dish => [Number(dish.id), dish]));
     sessionStorage.setItem(keyName, key);
     access.hidden = true;

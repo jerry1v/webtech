@@ -1,7 +1,15 @@
-const apiOrigin = "https://web-basics-api-gagashaggy.msk1.amvera.tech";
+const apiBase = "https://web-basics-api-gagashaggy.msk1.amvera.tech/labs/api/";
+
+function dishImageUrl(path, apiKey) {
+  const url = new URL(path, apiBase);
+  if (url.origin === new URL(apiBase).origin) {
+    url.searchParams.set("api_key", apiKey);
+  }
+  return url.href;
+}
 
 async function loadDishes(apiKey) {
-  const url = new URL("/labs/api/dishes/default", apiOrigin);
+  const url = new URL("dishes/default", apiBase);
   url.searchParams.set("api_key", apiKey);
   const response = await fetch(url);
   if (!response.ok) throw new Error(String(response.status));
@@ -21,7 +29,7 @@ async function loadDishes(apiKey) {
   return dishes.map(dish => ({
     ...dish,
     category: categories[dish.category] ?? dish.category,
-    image: new URL(dish.image, apiOrigin).href,
+    image: dishImageUrl(dish.image, apiKey),
     price: Number(dish.price)
   }));
 }

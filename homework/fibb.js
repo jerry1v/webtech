@@ -9,3 +9,7 @@ function fibb(n) {
   }
   return current;
 }
+
+console.log(fibb(0).toString());   // 0
+console.log(fibb(10).toString());  // 55
+console.log(fibb(100).toString()); // 354224848179261915075

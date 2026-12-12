@@ -13,3 +13,7 @@ function cesar(str, shift, action) {
   }
   return result;
 }
+
+console.log(cesar("хакуна матата", 8, "encode")); // эзтыхз фзъзъз
+console.log(cesar("эзтыхз фзъзъз", 8, "decode")); // хакуна матата
+console.log(cesar("Я!", 1, "encode"));           // А!

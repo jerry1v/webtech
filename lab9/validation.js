@@ -79,7 +79,7 @@ orderForm?.addEventListener("submit", async event => {
   if (scheduled) order.delivery_time = time.value;
   for (const [category, dish] of selected) order[category + "_id"] = dish.id;
 
-  const url = new URL("/labs/api/orders", apiOrigin);
+  const url = new URL("orders", apiBase);
   url.searchParams.set("api_key", sessionStorage.getItem("food-construct-api-key"));
   const button = orderForm.querySelector('button[type="submit"]');
   button.disabled = true;
@@ -89,8 +89,9 @@ orderForm?.addEventListener("submit", async event => {
       headers: {"Content-Type": "application/json"},
       body: JSON.stringify(order)
     });
-    const result = await response.json();
-    if (!response.ok || result.error) throw new Error(result.error || "Сервер отклонил заказ.");
+    const body = await response.text();
+    const result = body.trim() ? JSON.parse(body) : null;
+    if (!response.ok || result?.error) throw new Error(result?.error || "Сервер отклонил заказ.");
     selected.clear();
     saveCart();
     orderForm.reset();

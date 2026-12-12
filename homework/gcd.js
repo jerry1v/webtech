@@ -6,3 +6,7 @@ function gcd(a, b) {
   }
   return a;
 }
+
+console.log(gcd(84, 30)); // 6
+console.log(gcd(12, 0));  // 12
+console.log(gcd(7, 13));  // 1

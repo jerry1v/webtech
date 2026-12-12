@@ -14,3 +14,7 @@ function pluralizeRecords(n) {
   }
   return `В результате выполнения запроса ${phrase} ${n} ${noun}`;
 }
+
+console.log(pluralizeRecords(21));  // ... была найдена 21 запись
+console.log(pluralizeRecords(22));  // ... было найдено 22 записи
+console.log(pluralizeRecords(112)); // ... было найдено 112 записей

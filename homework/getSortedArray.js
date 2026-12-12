@@ -11,3 +11,7 @@ function getSortedArray(array, key) {
   }
   return result;
 }
+
+console.log(getSortedArray([{ price: 300 }, { price: 100 }, { price: 200 }], "price"));
+console.log(getSortedArray([{ name: "Суп" }, { name: "Десерт" }], "name"));
+console.log(getSortedArray([], "price"));

@@ -7,3 +7,7 @@ function minDigit(x) {
   } while (x > 0 && smallest !== 0);
   return smallest;
 }
+
+console.log(minDigit(5307)); // 0
+console.log(minDigit(954));  // 4
+console.log(minDigit(0));    // 0
